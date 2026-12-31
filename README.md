@@ -19,10 +19,10 @@ Apache-2.0).
 | One bit flipped in each message byte | 64 | 64 | 64 |
 | Wrong signature / key length | 6 | 6 | 6 |
 
-Result, x86_64, 31 December 2026: 18,589 cases, 0 mismatches. Every rejection
+Result, x86_64 and arm64, 31 December 2026: 18,589 cases on each, 0 mismatches. Every rejection
 is `Crypto/InvalidInput`, as CAP-0087 specifies.
 
-Not covered: arm64, metering and cost calibration, calls from a Wasm contract
+Not covered: metering and cost calibration, calls from a Wasm contract
 or on a live network. This is testing, not an audit.
 
     pip install dilithium-py==1.5.1
