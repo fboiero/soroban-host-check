@@ -1,0 +1,22 @@
+name: check
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    name: soroban-env-host (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install dilithium-py==1.5.1
+      - run: python gen.py
+      - run: cargo run --release --locked
+        working-directory: h
